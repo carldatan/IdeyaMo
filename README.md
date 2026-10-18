@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IdeyaMo — AI Project Idea Generator (PWA)
 
-## Getting Started
+Installable progressive web app: pick a field, difficulty and preferred tech, and
+Gemini generates project titles, objectives, features, tech stacks and a phased
+project plan. Saved ideas persist in Supabase.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router) · Supabase (Postgres) · Vercel (hosting, HTTPS) · Gemini API (`gemini-3.8-flash`, free tier).
+
+## Features
+
+- **PWA**: web app manifest + service worker (cached app shell, offline page, last result cached on-device)
+- **Responsive**: mobile one-column → desktop 3-column card grid
+- **LLM generation**: 3 ideas per request with objectives, features, tech stack and phased plan
+- **History**: anonymous shared history in Supabase (RLS insert/read for anon key only)
+
+## Setup
+
+### 1. Gemini API key (free)
+
+1. Go to [Google AI Studio → API keys](https://aistudio.google.com/apikey)
+2. Create a key, copy it.
+
+### 2. Supabase
+
+1. Create a project at [supabase.com](https://supabase.com)
+2. Open **SQL Editor**, paste and run [`supabase/schema.sql`](supabase/schema.sql)
+3. Copy **Project URL** and **anon key** from *Project Settings → API*
+
+Note: without auth the history is shared/global (everyone sees saved ideas). Add Supabase Auth if you need per-user history.
+
+### 3. Local run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # fill in the 3 keys
+npm install
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Regenerate PWA icons after branding changes: `npm run icons`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Deploy to Vercel (HTTPS)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm i -g vercel
+vercel                       # link/create the project
+vercel env add GEMINI_API_KEY
+vercel env add NEXT_PUBLIC_SUPABASE_URL
+vercel env add NEXT_PUBLIC_SUPABASE_ANON_KEY
+vercel --prod                # live at https://<project>.vercel.app (auto-HTTPS)
+```
 
-## Learn More
+Or push to GitHub and import the repo at [vercel.com/new](https://vercel.com/new); add the three env vars in the dashboard.
 
-To learn more about Next.js, take a look at the following resources:
+Verify the PWA: Chrome DevTools → Lighthouse → check **Progressive Web App** (installable, SW active, offline works).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Gemini key stays server-side (`app/api/generate/route.ts`); the browser never sees it.
+- Service worker (`public/sw.js`) caches the shell and static assets, never `/api/*`.
+- History is global by design (no auth) — marked as the upgrade path in code.
