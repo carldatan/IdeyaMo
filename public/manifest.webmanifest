@@ -1,12 +1,12 @@
 {
-  "name": "IdeyaMo — Project Idea Generator",
-  "short_name": "IdeyaMo",
-  "description": "Generate project ideas, objectives, features, tech stacks and phased plans with AI.",
+  "name": "Ideyamo — Project Idea Field Guide",
+  "short_name": "Ideyamo",
+  "description": "Plot course-project routes with AI: objectives, features, tech stacks and phased plans.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0b1020",
-  "theme_color": "#0b1020",
+  "background_color": "#f3ecdc",
+  "theme_color": "#f3ecdc",
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },

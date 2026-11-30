@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T13:22:00Z",
+  "title": "Design System: Ideyamo",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Topo Cream",
+        "canonical": "#f3ecdc",
+        "tonalRamp": ["oklch(15.0% 8.597 92.2)", "oklch(26.4% 8.597 92.2)", "oklch(37.9% 8.597 92.2)", "oklch(49.3% 8.597 92.2)", "oklch(60.7% 8.597 92.2)", "oklch(72.1% 8.597 92.2)", "oklch(83.6% 8.597 92.2)", "oklch(95.0% 8.597 92.2)"]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Raised Stock",
+        "canonical": "#f8f4ea",
+        "tonalRamp": ["oklch(15.0% 5.296 94.1)", "oklch(26.4% 5.296 94.1)", "oklch(37.9% 5.296 94.1)", "oklch(49.3% 5.296 94.1)", "oklch(60.7% 5.296 94.1)", "oklch(72.1% 5.296 94.1)", "oklch(83.6% 5.296 94.1)", "oklch(95.0% 5.296 94.1)"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Pine Ink",
+        "canonical": "#1c2b24",
+        "tonalRamp": ["oklch(15.0% 8.617 162.9)", "oklch(26.4% 8.617 162.9)", "oklch(37.9% 8.617 162.9)", "oklch(49.3% 8.617 162.9)", "oklch(60.7% 8.617 162.9)", "oklch(72.1% 8.617 162.9)", "oklch(83.6% 8.617 162.9)", "oklch(95.0% 8.617 162.9)"]
+      },
+      "ink-deep": {
+        "role": "neutral",
+        "displayName": "Deep Pine Ink",
+        "canonical": "#102019",
+        "tonalRamp": ["oklch(15.0% 9.279 163.4)", "oklch(26.4% 9.279 163.4)", "oklch(37.9% 9.279 163.4)", "oklch(49.3% 9.279 163.4)", "oklch(60.7% 9.279 163.4)", "oklch(72.1% 9.279 163.4)", "oklch(83.6% 9.279 163.4)", "oklch(95.0% 9.279 163.4)"]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Pine Ink",
+        "canonical": "#55645a",
+        "tonalRamp": ["oklch(15.0% 8.771 154.6)", "oklch(26.4% 8.771 154.6)", "oklch(37.9% 8.771 154.6)", "oklch(49.3% 8.771 154.6)", "oklch(60.7% 8.771 154.6)", "oklch(72.1% 8.771 154.6)", "oklch(83.6% 8.771 154.6)", "oklch(95.0% 8.771 154.6)"]
+      },
+      "route": {
+        "role": "primary",
+        "displayName": "Vermilion Route Mark",
+        "canonical": "#c14b2c",
+        "tonalRamp": ["oklch(15.0% 61.980 42.5)", "oklch(26.4% 61.980 42.5)", "oklch(37.9% 61.980 42.5)", "oklch(49.3% 61.980 42.5)", "oklch(60.7% 61.980 42.5)", "oklch(72.1% 61.980 42.5)", "oklch(83.6% 61.980 42.5)", "oklch(95.0% 61.980 42.5)"]
+      },
+      "route-deep": {
+        "role": "primary",
+        "displayName": "Deep Vermilion",
+        "canonical": "#9e351c",
+        "tonalRamp": ["oklch(15.0% 56.999 42.0)", "oklch(26.4% 56.999 42.0)", "oklch(37.9% 56.999 42.0)", "oklch(49.3% 56.999 42.0)", "oklch(60.7% 56.999 42.0)", "oklch(72.1% 56.999 42.0)", "oklch(83.6% 56.999 42.0)", "oklch(95.0% 56.999 42.0)"]
+      },
+      "route-hover": {
+        "role": "primary",
+        "displayName": "Pressed Vermilion (button hover literal)",
+        "canonical": "#8a2a16",
+        "tonalRamp": ["oklch(15.0% 52.723 41.1)", "oklch(26.4% 52.723 41.1)", "oklch(37.9% 52.723 41.1)", "oklch(49.3% 52.723 41.1)", "oklch(60.7% 52.723 41.1)", "oklch(72.1% 52.723 41.1)", "oklch(83.6% 52.723 41.1)", "oklch(95.0% 52.723 41.1)"]
+      },
+      "route-disabled": {
+        "role": "primary",
+        "displayName": "Muted Vermilion (button disabled literal)",
+        "canonical": "#6b4b41",
+        "tonalRamp": ["oklch(15.0% 16.615 43.1)", "oklch(26.4% 16.615 43.1)", "oklch(37.9% 16.615 43.1)", "oklch(49.3% 16.615 43.1)", "oklch(60.7% 16.615 43.1)", "oklch(72.1% 16.615 43.1)", "oklch(83.6% 16.615 43.1)", "oklch(95.0% 16.615 43.1)"]
+      },
+      "contour": {
+        "role": "secondary",
+        "displayName": "Sage Contour",
+        "canonical": "#84977f",
+        "tonalRamp": ["oklch(15.0% 15.498 137.8)", "oklch(26.4% 15.498 137.8)", "oklch(37.9% 15.498 137.8)", "oklch(49.3% 15.498 137.8)", "oklch(60.7% 15.498 137.8)", "oklch(72.1% 15.498 137.8)", "oklch(83.6% 15.498 137.8)", "oklch(95.0% 15.498 137.8)"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Map Rule",
+        "canonical": "#c9c4b2",
+        "tonalRamp": ["oklch(15.0% 9.754 98.0)", "oklch(26.4% 9.754 98.0)", "oklch(37.9% 9.754 98.0)", "oklch(49.3% 9.754 98.0)", "oklch(60.7% 9.754 98.0)", "oklch(72.1% 9.754 98.0)", "oklch(83.6% 9.754 98.0)", "oklch(95.0% 9.754 98.0)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Masthead Display", "purpose": "Uppercase 36px masthead and Off trail title." },
+      "headline": { "displayName": "Route Plate Headline", "purpose": "Generated idea titles on the route plate." },
+      "title": { "displayName": "Section Title", "purpose": "Trailhead, Route index, Field notes, and Waypoints headings." },
+      "body": { "displayName": "Field Guide Body", "purpose": "Summaries, objectives, features, tasks, and metadata." },
+      "label": { "displayName": "Map Label", "purpose": "Uppercase select labels, eyebrows, numerals, and buttons." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "waypoint-in", "value": "260ms cubic-bezier(0.16, 1, 0.3, 1) both; opacity 0→1, translateY(8px)→0, scale(0.92)→1; stagger 70ms per waypoint", "purpose": "Entrance for each numbered waypoint card." },
+      { "name": "route-dash", "value": "900ms linear infinite; stroke-dashoffset: -24", "purpose": "Decorative drift on the dashed vermilion contour when ContourField is animated." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce → animation: none on .waypoint-in and .route-dash", "purpose": "Removes both authored keyframes for users who request reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The Plot routes submit action and other primary commands.",
+      "html": "<button class='ds-btn ds-btn-primary' type='button'>PLOT ROUTES</button>",
+      "css": ".ds-btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; padding: 8px 16px; border-radius: 0; font-family: var(--font-body), sans-serif; font-size: 14px; font-weight: 600; transition: background-color 150ms, border-color 150ms, color 150ms; cursor: pointer; } .ds-btn:focus-visible { outline: 2px solid var(--route-deep); outline-offset: 3px; } .ds-btn-primary { border: 0; background: var(--route-deep); color: var(--paper); } .ds-btn-primary:hover { background: #8a2a16; } .ds-btn-primary:disabled { background: #6b4b41; color: var(--paper); cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The Save to field notes action beside an active route.",
+      "html": "<button class='ds-btn ds-btn-secondary' type='button'>SAVE TO FIELD NOTES</button>",
+      "css": ".ds-btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; padding: 8px 16px; border-radius: 0; font-family: var(--font-body), sans-serif; font-size: 14px; font-weight: 600; transition: background-color 150ms, border-color 150ms, color 150ms; cursor: pointer; } .ds-btn:focus-visible { outline: 2px solid var(--route-deep); outline-offset: 3px; } .ds-btn-secondary { border: 1px solid var(--rule); background: var(--paper-raised); color: var(--ink); } .ds-btn-secondary:hover { border-color: var(--ink-soft); background: var(--paper); } .ds-btn-secondary:disabled { color: color-mix(in oklab, var(--ink-soft) 70%, transparent); cursor: not-allowed; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Low-emphasis action variant defined in the component API but not used on the current screens.",
+      "html": "<button class='ds-btn ds-btn-ghost' type='button'>VIEW NOTES</button>",
+      "css": ".ds-btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; padding: 8px 16px; border-radius: 0; font-family: var(--font-body), sans-serif; font-size: 14px; font-weight: 600; transition: background-color 150ms, color 150ms; cursor: pointer; } .ds-btn:focus-visible { outline: 2px solid var(--route-deep); outline-offset: 3px; } .ds-btn-ghost { border: 0; background: transparent; color: var(--ink-soft); } .ds-btn-ghost:hover { background: var(--paper-raised); color: var(--ink); } .ds-btn-ghost:disabled { color: color-mix(in oklab, var(--ink-soft) 70%, transparent); cursor: not-allowed; }"
+    },
+    {
+      "name": "Select Field",
+      "kind": "input",
+      "refersTo": "select-field",
+      "description": "A bordered trailhead bearing with an inline chevron.",
+      "html": "<div class='ds-select-field'><label class='ds-select-label' for='ds-field'>FIELD</label><div class='ds-select-wrap'><select class='ds-select' id='ds-field'><option>Web Development</option><option>Mobile Apps</option><option>AI / Machine Learning</option></select><svg class='ds-select-chevron' viewBox='0 0 16 16' aria-hidden='true' fill='none' stroke-width='1.5'><path d='M3 6l5 5 5-5'/></svg></div></div>",
+      "css": ".ds-select-field { display: flex; min-width: 0; flex-direction: column; gap: 8px; } .ds-select-label { font-family: var(--font-display-face), sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.025em; text-transform: uppercase; color: var(--ink-soft); } .ds-select-wrap { position: relative; } .ds-select { width: 100%; height: 48px; appearance: none; border: 1px solid var(--rule); border-radius: 0; background: var(--paper-raised); padding: 0 36px 0 12px; font-family: var(--font-body), sans-serif; font-size: 14px; color: var(--ink); transition: border-color 150ms; caret-color: var(--route-deep); } .ds-select:hover { border-color: var(--ink-soft); } .ds-select:focus { border-color: var(--route-deep); } .ds-select:focus-visible { outline: 2px solid var(--route-deep); outline-offset: 3px; } .ds-select-chevron { position: absolute; top: 50%; right: 12px; width: 12px; height: 12px; transform: translateY(-50%); stroke: var(--ink-soft); pointer-events: none; }"
+    },
+    {
+      "name": "Kit Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Static kit-list label on a route plate.",
+      "html": "<span class='ds-chip'>Next.js / React</span>",
+      "css": ".ds-chip { display: inline-block; border: 1px solid var(--rule); background: var(--paper); padding: 4px 8px; font-family: var(--font-body), sans-serif; font-size: 12px; font-weight: 500; color: var(--ink); }"
+    },
+    {
+      "name": "Contour Field",
+      "kind": "custom",
+      "refersTo": "contour-field",
+      "description": "Decorative topographic SVG texture with an optional drifting vermilion route line.",
+      "html": "<svg class='ds-contour-field' viewBox='0 0 1200 180' preserveAspectRatio='none' aria-hidden='true'><g fill='none' stroke='currentColor' stroke-width='1'><path d='M0 42 C140 16 250 72 390 46 S650 14 800 50 S1040 78 1200 38'/><path d='M0 68 C160 44 260 100 410 72 S660 38 810 76 S1050 104 1200 64'/><path d='M0 94 C150 70 270 126 420 98 S680 64 830 102 S1070 130 1200 90'/></g><path class='ds-contour-route' d='M0 110 C220 80 340 150 520 110 S860 70 1200 120' fill='none' stroke='var(--route)' stroke-width='1.5' stroke-dasharray='5 7'/></svg>",
+      "css": ".ds-contour-field { display: block; width: 100%; height: 64px; color: var(--contour); opacity: 0.4; pointer-events: none; } .ds-contour-route { animation: ds-route-dash 900ms linear infinite; } @keyframes ds-route-dash { to { stroke-dashoffset: -24; } } @media (prefers-reduced-motion: reduce) { .ds-contour-route { animation: none; } }"
+    },
+    {
+      "name": "Route Plate",
+      "kind": "card",
+      "refersTo": "route-plate",
+      "description": "The active route sheet: catalog line, title, landmarks, notes, kit, and waypoints.",
+      "html": "<article class='ds-route-plate'><div class='ds-plate-eyebrow'>ROUTE 01 · FG-4A2</div><h2 class='ds-plate-title'>Transit Trail Planner</h2><p class='ds-plate-summary'>A scoped route from brief to buildable plan.</p><div class='ds-plate-grid'><section><h3 class='ds-plate-heading'>LANDMARKS</h3><ul class='ds-plate-list'><li>Define the scope</li><li>Map the data</li></ul></section><section><h3 class='ds-plate-heading'>ROUTE NOTES</h3><ul class='ds-plate-list'><li>Offline-first shell</li><li>Phased plan</li></ul></section></div><div class='ds-plate-kit'><span class='ds-chip'>Next.js / React</span></div></article>",
+      "css": ".ds-route-plate { display: flex; flex-direction: column; gap: 32px; border-top: 1px solid var(--rule); background: var(--paper-raised); padding: 24px 20px; color: var(--ink); font-family: var(--font-body), sans-serif; } .ds-plate-eyebrow { font-family: var(--font-display-face), sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--route-deep); font-variant-numeric: tabular-nums; } .ds-plate-title { margin: 0; font-family: var(--font-display-face), sans-serif; font-size: 30px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink-deep); } .ds-plate-summary { max-width: 70ch; margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-soft); } .ds-plate-grid { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; } .ds-plate-heading { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); font-family: var(--font-display-face), sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); } .ds-plate-list { margin: 0; padding-left: 1.25rem; font-size: 14px; line-height: 1.5; } .ds-plate-kit { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { display: inline-block; border: 1px solid var(--rule); background: var(--paper); padding: 4px 8px; font-size: 12px; font-weight: 500; color: var(--ink); }"
+    },
+    {
+      "name": "Waypoint Strip",
+      "kind": "custom",
+      "refersTo": "waypoint-strip",
+      "description": "Numbered, expandable plan stages that make a generated brief a route.",
+      "html": "<div class='ds-waypoints'><div class='ds-waypoint'><button class='ds-waypoint-head' type='button' aria-expanded='true'><span class='ds-waypoint-num ds-waypoint-num-open'>01</span><span class='ds-waypoint-copy'><span class='ds-waypoint-title'>FOUNDATIONS</span></span></button><ul class='ds-waypoint-tasks'><li>Define the data model</li><li>Scaffold the app shell</li></ul></div><div class='ds-waypoint'><button class='ds-waypoint-head' type='button' aria-expanded='false'><span class='ds-waypoint-num'>02</span><span class='ds-waypoint-copy'><span class='ds-waypoint-title'>BUILD</span><span class='ds-waypoint-preview'>Implement the core flow</span></span></button></div></div>",
+      "css": ".ds-waypoints { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); } .ds-waypoint { display: flex; flex-direction: column; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); animation: ds-waypoint-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both; } .ds-waypoint:nth-child(2) { animation-delay: 70ms; } .ds-waypoint-head { display: flex; width: 100%; align-items: flex-start; gap: 12px; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; color: var(--ink); } .ds-waypoint-head:focus-visible { outline: 2px solid var(--route-deep); outline-offset: 3px; } .ds-waypoint-num { display: flex; width: 40px; height: 40px; flex: 0 0 40px; align-items: center; justify-content: center; border: 1px solid var(--route); background: var(--paper); font-family: var(--font-display-face), sans-serif; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--route-deep); } .ds-waypoint-num-open { border-color: var(--route-deep); background: var(--route-deep); color: var(--paper); } .ds-waypoint-copy { min-width: 0; padding-top: 2px; } .ds-waypoint-title { display: block; font-family: var(--font-display-face), sans-serif; font-size: 14px; font-weight: 600; line-height: 1.25; letter-spacing: 0.025em; text-transform: uppercase; } .ds-waypoint-preview { display: block; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--ink-soft); } .ds-waypoint-tasks { margin: 0 0 0 52px; padding-left: 1rem; font-size: 14px; line-height: 1.5; color: var(--ink-soft); } @keyframes ds-waypoint-in { from { opacity: 0; transform: translateY(8px) scale(0.92); } to { opacity: 1; transform: translateY(0) scale(1); } } @media (prefers-reduced-motion: reduce) { .ds-waypoint { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Field Guide Route",
+    "overview": "The built UI is a paper field guide: a three-control trailhead leads to a numbered route plate. Each generated idea is presented as a mapped route rather than a card — a catalog code and route number, a title, objectives and features as Landmarks and Route notes, a kit list, and numbered waypoints for the phased plan. The visual language is topographic: warm cream ground, pine ink text, vermilion route marks, sage contour lines, and hairline rules that read like printed map margin notes.\n\nDensity is page-like and uncoated-stock: square edges, 1px rules, uppercase condensed tab headers, and one fixed type scale. There are no shadows, gradients, rounded cards, or decorative raster imagery in the interface; depth comes from two paper tones and rule weight. Motion is limited to one authored entrance keyframe and one authored dashed-line loop, both disabled under reduced-motion preferences.\n\nThe first viewport, as authored in `app/page.tsx`, is a masthead (route glyph, title, catalog FG code), three bordered selectors with one Plot routes control, and the trailhead copy; below it sits the fixed-width route index beside the active route plate, with waypoint 01 expanded by default. This document describes that shipped markup and token source, not a visual reading of any screenshot.",
+    "keyCharacteristics": [
+      "Topo cream ground with raised-stock plates and pine ink text.",
+      "Vermilion marks routes, waypoints, focus, selection, and error/offline alerts; sage contours are decorative and `aria-hidden`.",
+      "Square corners, 1px hairline rules, uppercase condensed labels, tabular numerals.",
+      "One fixed type scale, two loaded font families, no shadows.",
+      "Mobile-first grid that becomes a 15rem route index beside the active plate at lg."
+    ],
+    "rules": [
+      { "name": "The Hairline Rule", "body": "Every divider, field edge, chip edge, and plate top uses 1px solid `--rule`; never substitute a shadow or a heavier stroke.", "section": "colors" },
+      { "name": "The Vermilion Rule", "body": "Vermilion is reserved for route wayfinding, focus/selection, and error/offline alerts; it is not a general decorative fill.", "section": "colors" },
+      { "name": "The One Scale Rule", "body": "All text uses the fixed Tailwind steps in use here — 12, 14, 16, 18, 20, 30, and 36px; do not introduce a parallel scale or a fluid clamp.", "section": "typography" },
+      { "name": "The Flat Stock Rule", "body": "Surfaces stay flat; state is shown by border and tone changes, never by shadows.", "section": "elevation" },
+      { "name": "The Square Map Rule", "body": "Corners stay square; use hairline borders and inline SVG geometry instead of rounding or decorative shapes.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do keep the 1px `--rule` hairline on fields, chips, rows, and plate tops.",
+      "Do keep catalog, route, and waypoint numerals in `.tabular` display type.",
+      "Do keep the fixed Tailwind type steps and the two loaded families; summaries stay within 70ch.",
+      "Do preserve the global 2px `--route-deep` focus ring at 3px offset.",
+      "Do honor `prefers-reduced-motion: reduce` for both authored keyframes."
+    ],
+    "donts": [
+      "Don't introduce shadows, gradients, rounded cards, or a third font family.",
+      "Don't use vermilion as general decoration; reserve it for route marks, states, focus, and alerts.",
+      "Don't replace the square 1px geometry with colored panels or heavier strokes.",
+      "Don't add per-user history, auth, or account surfaces; history is shared and anonymous.",
+      "Don't claim per-user privacy for the cached result or shared field notes."
+    ]
+  }
+}

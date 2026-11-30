@@ -1,31 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Barlow_Condensed, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Barlow_Condensed({
+  variable: "--font-display-face",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = Source_Sans_3({
+  variable: "--font-body",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "IdeyaMo — Project Idea Generator",
+  title: "Ideyamo — Project Idea Field Guide",
   description:
-    "Generate project titles, objectives, features, tech stacks and phased plans with AI.",
+    "Plot course-project routes: titles, objectives, features, tech stacks and phased plans, generated with Gemini.",
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "IdeyaMo", statusBarStyle: "default" },
-  icons: {
-    icon: "/icons/icon-192.png",
-    apple: "/icons/icon-192.png",
-  },
+  appleWebApp: { capable: true, title: "Ideyamo", statusBarStyle: "default" },
+  icons: { icon: "/icons/icon-192.png", apple: "/icons/icon-192.png" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1020",
+  themeColor: "#f3ecdc",
 };
 
 const swRegister = `if ("serviceWorker" in navigator) {
@@ -40,9 +39,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0b1020] text-slate-100">
+      <body className="flex min-h-full flex-col bg-paper text-ink">
         {children}
         <script dangerouslySetInnerHTML={{ __html: swRegister }} />
       </body>

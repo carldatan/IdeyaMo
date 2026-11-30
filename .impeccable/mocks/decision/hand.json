@@ -1,0 +1,113 @@
+{
+  "title": "Choose the visual world for IdeyaMo",
+  "question": "The roll assigned The Field Guide Route. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "The Field Guide Route",
+      "kicker": "THE ROLL",
+      "lineage": "printed trail guides and topographic route maps",
+      "thesis": "Every generated idea is a mapped route through a course project, not a card in a feed.",
+      "palette": ["#f3ecdc", "#1c2b24", "#c14b2c", "#84977f"],
+      "materials": ["topographic contour linework", "offset ink on uncoated stock"],
+      "viewport": "A trailhead header with three route selectors; below it, a full-width route plate with the idea title, a numbered waypoint strip, and the first waypoint's tasks visible without scrolling.",
+      "risk": "Contour linework becomes wallpaper unless every line encodes route data.",
+      "raised": [
+        { "from": "challenger-high-density", "raise": "Hairline rules and small tab headers carry hierarchy instead of size jumps." },
+        { "from": "challenger-wayfinding", "raise": "Every waypoint re-signs itself: number, destination, and next action." },
+        { "from": "challenger-factory", "raise": "One catalog number per idea, decoded into the full title on the active route." },
+        { "from": "challenger-cassette", "raise": "Brief and plan are bounded halves of one sheet with an instant swap, not an endless scroll." },
+        { "from": "challenger-slide-rack", "raise": "One typographic scale: rank by weight, case, and rule." },
+        { "from": "challenger-datamatics", "raise": "Ground, ink, and one accent only; no decorative midtones." }
+      ]
+    },
+    {
+      "id": "model-pick",
+      "label": "The Course Catalogue",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "university course catalogue and syllabus packet",
+      "thesis": "Each generated idea enters the catalogue as a course with a code, objectives, and a term schedule.",
+      "palette": ["#f4efe2", "#10243a", "#b23a2b", "#6f756b"],
+      "materials": ["offset-printed paper", "ruled tables", "stapled signatures"],
+      "viewport": "A catalogue masthead, three course-code selectors, and the first syllabus sheet with numbered objectives and a phase table.",
+      "risk": "Also the direction most runs in this category land on; can read like a university portal."
+    },
+    {
+      "id": "challenger-high-density",
+      "label": "Japanese High-Density Web",
+      "verdict": "competitive",
+      "lineage": "contemporary Japanese high-density sites",
+      "thesis": "The brief becomes a tiled module mosaic where every phase is a ruled box with a red tab.",
+      "palette": ["#ffffff", "#111111", "#d92b1f", "#d9d9d9"],
+      "materials": ["hairline borders", "boxed modules", "utility-red tabs"],
+      "viewport": "A packed mosaic of tabbed modules: selector, objectives, features, stack, and phases tiled edge to edge.",
+      "case": "Product clarity survives the mosaic, but students reading a plan need more air than the source allows.",
+      "risk": "Reads as a data terminal when the tab system is not strict."
+    },
+    {
+      "id": "challenger-wayfinding",
+      "label": "Terminal Wayfinding",
+      "verdict": "competitive",
+      "lineage": "international airport sign systems",
+      "thesis": "Each project phase is a junction band: destination, direction, and next action at monumental scale.",
+      "palette": ["#f5d400", "#111111", "#ffffff"],
+      "materials": ["saturated sign panels", "pictogram squares", "arrow rules"],
+      "viewport": "A yellow decision band holds the three inputs; successive bands re-sign each phase of the plan.",
+      "case": "Students know this grammar from campuses and transit, but decision chains flatten the reading of objectives and features.",
+      "risk": "Reads as signage novelty if every band cannot carry real content."
+    },
+    {
+      "id": "challenger-factory",
+      "label": "Factory Records Catalogue",
+      "verdict": "competitive",
+      "lineage": "factory records catalog identity",
+      "thesis": "Each idea is a fac-numbered catalog entry with a waveform, decoded only when selected.",
+      "palette": ["#0a0a0a", "#f5f5f0", "#e8b923"],
+      "materials": ["matte black sleeve", "white hairline plot", "coded color strips"],
+      "viewport": "A numbered index on the left, a plotted line stack on the right, one entry decoded to full color.",
+      "case": "Students recognize the record-sleeve system, but coded labels obscure the objectives that make an idea usable.",
+      "risk": "Reads as music merch if the catalog numbers carry no real function."
+    },
+    {
+      "id": "challenger-cassette",
+      "label": "The Cassette J-Card",
+      "verdict": "declined",
+      "lineage": "hand-lettered mixtape j-card",
+      "case": "The tape metaphor fights a text-dense project plan; students do not identify with it here.",
+      "kept": "A bounded two-sided sheet with an explicit swap gesture."
+    },
+    {
+      "id": "challenger-slide-rack",
+      "label": "The Timetable Slide Rack",
+      "verdict": "declined",
+      "lineage": "1970s pocket timetable on a light table",
+      "case": "One type size destroys the scan path through objectives, features, and phases.",
+      "kept": "Rank by weight, case, and rule instead of size."
+    },
+    {
+      "id": "challenger-datamatics",
+      "label": "Data-Sublime Barcode Field",
+      "verdict": "declined",
+      "lineage": "black-and-white data-sublime print",
+      "case": "The bar-field aesthetic works against explaining a project to a student.",
+      "kept": "Two-ink discipline: ground, ink, one accent."
+    }
+  ],
+  "reroll": {
+    "registers": ["safer", "bolder"]
+  },
+  "buildPath": {
+    "value": "code",
+    "toggle": false
+  },
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "The clean AI-tool dashboard with sidebar, cards, and blue accent, executed impeccably.",
+    "palette": ["#ffffff", "#111827", "#2563eb"],
+    "materials": ["clean grid", "soft shadows", "system UI type"],
+    "viewport": "A three-column generator with result cards in the center and history at the left.",
+    "risk": "Indistinguishable from the competition by design."
+  },
+  "steer": true
+}

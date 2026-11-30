@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import type { GenerationResult, HistoryRow, ProjectIdea } from "@/lib/types";
+import {
+  Button,
+  ContourField,
+  RoutePlate,
+  SelectField,
+} from "@/components/ui";
+import type { GenerationResult, HistoryRow } from "@/lib/types";
 
 const FIELDS = [
   "Web Development",
@@ -26,6 +32,29 @@ const TECHNOLOGIES = [
 
 const LAST_RESULT_KEY = "ideyamo:last-result";
 
+function routeCode(title: string) {
+  let hash = 0;
+  for (const char of title) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return `FG-${hash.toString(16).slice(-3).toUpperCase()}`;
+}
+
+function isGenerationResult(value: unknown): value is GenerationResult {
+  const ideas = (value as GenerationResult)?.ideas;
+  return (
+    Array.isArray(ideas) &&
+    ideas.length > 0 &&
+    ideas.every(
+      (idea) =>
+        typeof idea?.title === "string" &&
+        typeof idea?.summary === "string" &&
+        Array.isArray(idea?.objectives) &&
+        Array.isArray(idea?.features) &&
+        Array.isArray(idea?.techStack) &&
+        Array.isArray(idea?.plan),
+    )
+  );
+}
+
 function subscribeOnline(callback: () => void) {
   window.addEventListener("online", callback);
   window.addEventListener("offline", callback);
@@ -43,78 +72,34 @@ function useOffline() {
   );
 }
 
-function Chip({ children }: { children: React.ReactNode }) {
+function RouteGlyph() {
   return (
-    <span className="rounded-full border border-sky-800/60 bg-sky-950/50 px-2.5 py-0.5 text-xs text-sky-300">
-      {children}
-    </span>
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 32 32"
+      className="h-8 w-8 shrink-0 stroke-route-deep"
+      fill="none"
+      strokeWidth="1.5"
+    >
+      <path d="M3 26C10 22 8 14 16 12S23 18 29 6" />
+      <circle cx="16" cy="12" r="2.5" fill="var(--paper)" />
+      <circle cx="29" cy="6" r="2.5" fill="var(--paper)" />
+    </svg>
   );
 }
 
-function IdeaCard({ idea }: { idea: ProjectIdea }) {
+function ArrowIcon() {
   return (
-    <article className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
-      <div>
-        <h3 className="text-lg font-semibold text-sky-300">{idea.title}</h3>
-        <p className="mt-1 text-sm text-slate-400">{idea.summary}</p>
-      </div>
-
-      <section>
-        <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
-          Objectives
-        </h4>
-        <ul className="list-inside list-disc space-y-0.5 text-sm text-slate-300">
-          {idea.objectives.map((o) => (
-            <li key={o}>{o}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section>
-        <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
-          Features
-        </h4>
-        <ul className="list-inside list-disc space-y-0.5 text-sm text-slate-300">
-          {idea.features.map((f) => (
-            <li key={f}>{f}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section>
-        <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
-          Tech stack
-        </h4>
-        <div className="flex flex-wrap gap-1.5">
-          {idea.techStack.map((t) => (
-            <Chip key={t}>{t}</Chip>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
-          Project plan
-        </h4>
-        <ol className="space-y-2">
-          {idea.plan.map((p) => (
-            <li key={p.phase} className="rounded-lg bg-slate-950/60 p-3">
-              <p className="text-sm font-medium text-amber-300/90">{p.phase}</p>
-              <ul className="mt-1 list-inside list-disc space-y-0.5 text-sm text-slate-400">
-                {p.tasks.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-      </section>
-    </article>
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      className="h-4 w-4 stroke-current"
+      fill="none"
+      strokeWidth="1.5"
+    >
+      <path d="M2 8h11M9 4l4 4-4 4" />
+    </svg>
   );
-}
-
-function selectClass(extra = "") {
-  return `w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 outline-none focus:border-sky-500 ${extra}`;
 }
 
 export default function Home() {
@@ -123,7 +108,11 @@ export default function Home() {
   const [technology, setTechnology] = useState(TECHNOLOGIES[0]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorHint, setErrorHint] = useState("Try again shortly.");
+  const [saving, setSaving] = useState(false);
   const [result, setResult] = useState<GenerationResult | null>(null);
+  const [active, setActive] = useState(0);
+  const [runKey, setRunKey] = useState("initial");
   const [restored, setRestored] = useState(false);
   const [saved, setSaved] = useState(false);
   const [history, setHistory] = useState<HistoryRow[]>([]);
@@ -132,38 +121,57 @@ export default function Home() {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(LAST_RESULT_KEY);
-      if (raw) {
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (isGenerationResult(parsed)) {
         // hydration-safe: localStorage differs from SSR HTML, so restore after mount
         // eslint-disable-next-line react-hooks/set-state-in-effect
-        setResult(JSON.parse(raw));
+        setResult(parsed);
         setRestored(true);
+      } else if (raw) {
+        localStorage.removeItem(LAST_RESULT_KEY);
       }
-    } catch {}
+    } catch {
+      localStorage.removeItem(LAST_RESULT_KEY);
+    }
 
     fetch("/api/history")
-      .then((r) => r.json())
-      .then((d) => setHistory(d.ideas ?? []))
+      .then((res) => res.json())
+      .then((data) => setHistory(data.ideas ?? []))
       .catch(() => {});
   }, []);
 
-  async function generate(e: React.FormEvent) {
-    e.preventDefault();
+  async function generate(event: React.FormEvent) {
+    event.preventDefault();
     setLoading(true);
     setError(null);
     setSaved(false);
     setRestored(false);
     try {
-      const res = await fetch("/api/generate", {
+      const response = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ field, difficulty, technology }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Generation failed.");
+      const data = await response.json();
+      if (!response.ok) {
+        const failure = new Error(data.error ?? "Generation failed.") as Error & {
+          hint?: string;
+        };
+        failure.hint =
+          response.status === 400
+            ? "Check the trailhead settings and try again."
+            : "Try again shortly.";
+        throw failure;
+      }
       setResult(data);
+      setActive(0);
+      setRunKey(String(Date.now()));
       localStorage.setItem(LAST_RESULT_KEY, JSON.stringify(data));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Generation failed.");
+      setErrorHint(
+        (err as Error & { hint?: string }).hint ?? "Try again shortly.",
+      );
     } finally {
       setLoading(false);
     }
@@ -172,17 +180,23 @@ export default function Home() {
   async function saveToHistory() {
     if (!result) return;
     setSaved(false);
-    const res = await fetch("/api/history", {
+    setSaving(true);
+    setError(null);
+    const response = await fetch("/api/history", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ field, difficulty, technology, result }),
     }).catch(() => null);
-    if (res?.ok) {
+    setSaving(false);
+    if (response?.ok) {
       setSaved(true);
       fetch("/api/history")
-        .then((r) => r.json())
-        .then((d) => setHistory(d.ideas ?? []))
+        .then((res) => res.json())
+        .then((data) => setHistory(data.ideas ?? []))
         .catch(() => {});
+    } else {
+      setError("Could not save to field notes.");
+      setErrorHint("Check your connection and try again.");
     }
   }
 
@@ -191,141 +205,222 @@ export default function Home() {
     setField(row.field);
     setDifficulty(row.difficulty);
     setTechnology(row.technology);
+    setActive(0);
+    setRunKey(row.id);
     setSaved(false);
     setRestored(false);
   }
 
+  const current = result?.ideas[active] ?? result?.ideas[0];
+  const currentCode = current ? routeCode(current.title) : "";
+
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          IdeyaMo
-        </h1>
-        <p className="text-slate-400">
-          Pick a field, difficulty and tech — get project titles, objectives,
-          features, stacks and a phased plan.
-        </p>
+    <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 sm:px-6 lg:px-8">
+      <header className="flex flex-col gap-3 pb-6">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <RouteGlyph />
+            <h1 className="font-display text-4xl font-semibold uppercase tracking-[-0.02em] text-ink-deep">
+              Ideyamo
+            </h1>
+          </div>
+          <div className="text-right">
+            <p className="font-display text-sm font-semibold uppercase tracking-widest text-ink-soft">
+              Field guide
+            </p>
+            <p className="tabular text-xs uppercase tracking-wide text-route-deep">
+              {currentCode || "FG—"}
+            </p>
+          </div>
+        </div>
+        <ContourField difficulty={difficulty} className="h-20 w-full" />
       </header>
 
       {offline && (
-        <div className="rounded-lg border border-amber-700/50 bg-amber-950/40 px-4 py-3 text-sm text-amber-300">
-          You&apos;re offline. Generating is unavailable — your last result is
-          shown below.
-        </div>
-      )}
-
-      <form
-        onSubmit={generate}
-        className="grid gap-4 rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end"
-      >
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-300">
-          Field
-          <select
-            value={field}
-            onChange={(e) => setField(e.target.value)}
-            className={selectClass()}
-          >
-            {FIELDS.map((f) => (
-              <option key={f}>{f}</option>
-            ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-300">
-          Difficulty
-          <select
-            value={difficulty}
-            onChange={(e) => setDifficulty(e.target.value)}
-            className={selectClass()}
-          >
-            {DIFFICULTIES.map((d) => (
-              <option key={d}>{d}</option>
-            ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-300">
-          Preferred tech
-          <select
-            value={technology}
-            onChange={(e) => setTechnology(e.target.value)}
-            className={selectClass()}
-          >
-            {TECHNOLOGIES.map((t) => (
-              <option key={t}>{t}</option>
-            ))}
-          </select>
-        </label>
-        <button
-          type="submit"
-          disabled={loading || offline}
-          className="rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-50"
+        <p
+          role="status"
+          className="mb-5 bg-ink px-4 py-3 text-sm font-medium text-paper"
         >
-          {loading ? "Generating…" : "Generate ideas"}
-        </button>
-      </form>
-
-      {error && (
-        <div className="rounded-lg border border-red-800/50 bg-red-950/40 px-4 py-3 text-sm text-red-300">
-          {error}
-        </div>
-      )}
-
-      {restored && result && (
-        <p className="text-xs text-slate-500">
-          Showing your last generated result (cached on this device).
+          <span className="font-display uppercase tracking-widest">
+            Off trail
+          </span>{" "}
+          — generation is unavailable. Your cached route is still here.
         </p>
       )}
 
-      {result && (
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={saveToHistory}
-              disabled={saved || offline}
-              className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-sky-600 hover:text-sky-300 disabled:opacity-50"
+      <section aria-labelledby="trailhead-heading">
+        <h2
+          id="trailhead-heading"
+          className="font-display text-xl font-semibold uppercase tracking-wide text-ink-deep"
+        >
+          Trailhead
+        </h2>
+        <p className="summary-measure mt-1 text-sm text-ink-soft">
+          Set three bearings. Each request plots three project routes.
+        </p>
+        <form
+          onSubmit={generate}
+          className="mt-5 grid gap-4 sm:grid-cols-3 lg:items-end"
+        >
+          <SelectField
+            id="field"
+            label="Field"
+            value={field}
+            options={FIELDS}
+            onChange={setField}
+          />
+          <SelectField
+            id="difficulty"
+            label="Grade"
+            value={difficulty}
+            options={DIFFICULTIES}
+            onChange={setDifficulty}
+          />
+          <SelectField
+            id="technology"
+            label="Preferred kit"
+            value={technology}
+            options={TECHNOLOGIES}
+            onChange={setTechnology}
+          />
+          <div className="sm:col-span-3 lg:col-start-3">
+            <Button
+              type="submit"
+              disabled={loading || offline}
+              className="w-full lg:w-auto"
             >
-              {saved ? "Saved ✓" : "Save to history"}
-            </button>
-            <span className="text-xs text-slate-500">
-              {field} · {difficulty} · {technology}
-            </span>
+              {loading ? "Plotting…" : "Plot routes"}
+              <ArrowIcon />
+            </Button>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {result.ideas.map((idea) => (
-              <IdeaCard key={idea.title} idea={idea} />
-            ))}
-          </div>
+        </form>
+      </section>
+
+      {error && (
+        <p
+          role="alert"
+          className="mt-6 bg-route-deep px-4 py-3 text-sm font-medium text-paper"
+        >
+          {error} {errorHint}
+        </p>
+      )}
+
+      {loading && !result && (
+        <div className="mt-10 border border-dashed border-rule px-5 py-8 text-ink-soft">
+          <ContourField difficulty={difficulty} className="h-16 w-full" />
+          <p className="mt-3 font-display text-lg uppercase tracking-wide text-ink">
+            Plotting routes…
+          </p>
         </div>
       )}
 
-      {history.length > 0 && (
-        <section className="flex flex-col gap-3">
-          <h2 className="text-lg font-semibold text-slate-200">
-            Saved history
-          </h2>
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {history.map((row) => (
-              <li key={row.id}>
-                <button
-                  onClick={() => loadHistoryRow(row)}
-                  className="w-full rounded-xl border border-slate-800 bg-slate-900/40 px-4 py-3 text-left transition hover:border-sky-700"
-                >
-                  <p className="text-sm font-medium text-slate-200">
-                    {row.result?.ideas?.[0]?.title ?? "Saved ideas"}
-                  </p>
-                  <p className="mt-0.5 text-xs text-slate-500">
-                    {row.field} · {row.difficulty} · {row.technology} ·{" "}
-                    {new Date(row.created_at).toLocaleDateString()}
-                  </p>
-                </button>
-              </li>
-            ))}
-          </ul>
+      {restored && current && (
+        <p className="mt-6 text-xs uppercase tracking-wide text-ink-soft">
+          Showing the last route cached on this device.
+        </p>
+      )}
+
+      {result && current && (
+        <section className="mt-10" aria-label="Generated project routes">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-xl font-semibold uppercase tracking-wide text-ink-deep">
+              Route index
+            </h2>
+            <Button
+              onClick={saveToHistory}
+              disabled={saved || saving || offline}
+              variant="secondary"
+            >
+              {saving
+                ? "Saving…"
+                : saved
+                  ? "Saved to field notes"
+                  : "Save to field notes"}
+            </Button>
+          </div>
+          <div className="grid gap-6 lg:grid-cols-[15rem_1fr]">
+            <nav aria-label="Routes">
+              <ol className="rule-top">
+                {result.ideas.map((idea, index) => (
+                  <li key={idea.title} className="rule-bottom">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActive(index);
+                        setRunKey(`${runKey}-${index}`);
+                      }}
+                      aria-current={active === index ? "true" : undefined}
+                      className={`flex w-full gap-3 px-2 py-3 text-left transition-colors ${
+                        active === index
+                          ? "bg-paper-raised text-ink-deep"
+                          : "text-ink-soft hover:bg-paper-raised hover:text-ink"
+                      }`}
+                    >
+                      <span className="tabular font-display text-sm font-bold text-route-deep">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-display text-sm font-semibold uppercase leading-tight tracking-wide">
+                        {idea.title}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-4 text-xs uppercase tracking-wide text-ink-soft">
+                {field} · {difficulty} · {technology}
+              </p>
+            </nav>
+            <RoutePlate
+              idea={current}
+              number={active + 1}
+              code={currentCode}
+              difficulty={difficulty}
+              runKey={runKey}
+            />
+          </div>
         </section>
       )}
 
-      <footer className="mt-auto pt-8 text-center text-xs text-slate-600">
-        IdeyaMo · Next.js + Supabase + Gemini · installable PWA
-      </footer>
+      <section className="mt-12" aria-labelledby="history-heading">
+        <h2
+          id="history-heading"
+          className="font-display text-xl font-semibold uppercase tracking-wide text-ink-deep"
+        >
+          Field notes
+        </h2>
+        {history.length > 0 ? (
+          <ol className="rule-top mt-4">
+            {history.map((row, index) => (
+              <li key={row.id} className="rule-bottom">
+                <button
+                  type="button"
+                  onClick={() => loadHistoryRow(row)}
+                  className="flex w-full items-center gap-3 px-2 py-3 text-left transition-colors hover:bg-paper-raised"
+                >
+                  <span className="tabular font-display text-sm font-bold text-route-deep">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-display text-sm font-semibold uppercase tracking-wide text-ink">
+                      {row.result?.ideas?.[0]?.title ?? "Saved routes"}
+                    </span>
+                    <span className="block truncate text-xs text-ink-soft">
+                      {row.field} · {row.difficulty} · {row.technology} ·{" "}
+                      {new Date(row.created_at).toLocaleDateString()}
+                    </span>
+                  </span>
+                  <ArrowIcon />
+                </button>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="mt-4 border border-dashed border-rule px-4 py-6 text-sm text-ink-soft">
+            No saved routes yet. Plot a route above, then choose “Save to field
+            notes”.
+          </p>
+        )}
+      </section>
     </main>
   );
 }

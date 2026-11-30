@@ -1,23 +1,23 @@
-// One-off: renders PWA icons with sharp. Run: node scripts/generate-icons.mjs
+// One-off: renders PWA icons with sharp. Run: npm run icons
 import { mkdir } from "node:fs/promises";
 import sharp from "sharp";
 
+const glyph = `
+  <path d="M96 370 C165 330 150 250 230 220 S315 260 410 120" fill="none" stroke="#1c2b24" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="230" cy="220" r="26" fill="#f3ecdc" stroke="#c14b2c" stroke-width="14"/>
+  <circle cx="410" cy="120" r="26" fill="#c14b2c"/>
+  <path d="M40 150 C130 110 200 180 300 140 S430 80 472 120" fill="none" stroke="#84977f" stroke-width="8"/>
+  <path d="M40 190 C130 150 200 220 300 180 S430 120 472 160" fill="none" stroke="#84977f" stroke-width="8"/>
+`;
+
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512">
-  <rect width="512" height="512" rx="96" fill="#0b1020"/>
-  <circle cx="256" cy="220" r="96" fill="none" stroke="#7dd3fc" stroke-width="24"/>
-  <rect x="228" y="316" width="56" height="24" rx="12" fill="#7dd3fc"/>
-  <rect x="236" y="352" width="40" height="18" rx="9" fill="#38bdf8"/>
-  <path d="M256 150 v-40 M180 174 l-28-28 M332 174 l28-28" stroke="#facc15" stroke-width="18" stroke-linecap="round"/>
+  <rect width="512" height="512" rx="88" fill="#f3ecdc"/>
+  ${glyph}
 </svg>`;
 
 const maskable = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512">
-  <rect width="512" height="512" fill="#0b1020"/>
-  <g transform="translate(256,256) scale(0.72) translate(-256,-256)">
-    <circle cx="256" cy="220" r="96" fill="none" stroke="#7dd3fc" stroke-width="24"/>
-    <rect x="228" y="316" width="56" height="24" rx="12" fill="#7dd3fc"/>
-    <rect x="236" y="352" width="40" height="18" rx="9" fill="#38bdf8"/>
-    <path d="M256 150 v-40 M180 174 l-28-28 M332 174 l28-28" stroke="#facc15" stroke-width="18" stroke-linecap="round"/>
-  </g>
+  <rect width="512" height="512" fill="#f3ecdc"/>
+  <g transform="translate(256,256) scale(0.74) translate(-256,-256)">${glyph}</g>
 </svg>`;
 
 await mkdir("public/icons", { recursive: true });

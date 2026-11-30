@@ -1,5 +1,5 @@
-const SHELL_CACHE = "ideyamo-shell-v1";
-const SHELL_URLS = ["/", "/offline", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
+const SHELL_CACHE = "ideyamo-shell-v2";
+const SHELL_URLS = ["/", "/offline", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -27,21 +27,24 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== location.origin) return;
   if (url.pathname.startsWith("/api/")) return;
 
-  // Precached shell for navigations; fall back to /offline when network fails.
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
         .then((res) => {
           const copy = res.clone();
-          caches.open(SHELL_CACHE).then((cache) => cache.put("/", copy));
+          caches.open(SHELL_CACHE).then((cache) => cache.put(url.pathname, copy));
           return res;
         })
-        .catch(async () => (await caches.match("/")) || caches.match("/offline")),
+        .catch(
+          async () =>
+            (await caches.match(url.pathname)) ||
+            (await caches.match("/")) ||
+            caches.match("/offline"),
+        ),
     );
     return;
   }
 
-  // Hashed static assets: cache-first. Everything else: network-first with cache fallback.
   const isStatic = url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/");
   if (isStatic) {
     event.respondWith(
