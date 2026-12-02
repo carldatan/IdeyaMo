@@ -117,7 +117,7 @@ components:
 
 The built UI is a paper field guide: a three-control trailhead leads to a numbered route plate. Each generated idea is presented as a mapped route rather than a card — a catalog code and route number, a title, objectives and features as Landmarks and Route notes, a kit list, and numbered waypoints for the phased plan. The visual language is topographic: warm cream ground, pine ink text, vermilion route marks, sage contour lines, and hairline rules that read like printed map margin notes.
 
-Density is page-like and uncoated-stock: square edges, 1px rules, uppercase condensed tab headers, and one fixed type scale. There are no shadows, gradients, rounded cards, or decorative raster imagery in the interface; depth comes from two paper tones and rule weight. Motion is limited to one authored entrance keyframe and one authored dashed-line loop, both disabled under reduced-motion preferences.
+Density is page-like and uncoated-stock: square edges, 1px rules, uppercase condensed tab headers, and one fixed type scale. There are no shadows, gradients, rounded cards, or decorative raster imagery in the interface; depth comes from two paper tones and rule weight. Motion is limited to one authored route-arrival sequence, a dashed-line drift while a contour is active, an arrow advance while plotting, and short notice entrances; all are disabled under reduced-motion preferences.
 
 The first viewport, as authored in `app/page.tsx`, is a masthead (route glyph, title, catalog `FG` code), three bordered selectors with one Plot routes control, and the trailhead copy; below it sits the fixed-width route index beside the active route plate, with waypoint 01 expanded by default. This document describes that shipped markup and token source, not a visual reading of any screenshot.
 
@@ -299,7 +299,7 @@ The active route sheet. Props: `idea: ProjectIdea`, `number: number`, `code: str
 
 ### Motion and reduced motion
 
-`app/globals.css` authors exactly two keyframes. `waypoint-in` runs 260ms `cubic-bezier(0.16, 1, 0.3, 1) both` from opacity 0 / `translateY(8px) scale(0.92)` to opacity 1 / `translateY(0) scale(1)`, staggered by `index * 70ms` on each waypoint card. `route-dash` runs 900ms linear infinite to `stroke-dashoffset: -24`, applied only when `ContourField` receives `animated`. The `prefers-reduced-motion: reduce` media query sets `animation: none` on both classes. No other keyframes are authored; interactive color changes use `transition-colors` only.
+`app/globals.css` authors five keyframes around the route-arrival moment. `route-plate-in` runs 340ms `cubic-bezier(0.16, 1, 0.3, 1) both` from opacity 0 / `translateY(12px)` / `clip-path: inset(0 0 18% 0)` to the settled plate; `RoutePlate` is keyed by `runKey`, so generation, route-index changes, and field-note loads replay it. `waypoint-in` runs 260ms with the same curve from opacity 0 / `translateY(8px) scale(0.92)`, staggered by `index * 70ms` on each waypoint card. `route-dash` runs 900ms linear infinite to `stroke-dashoffset: -24` whenever `ContourField` receives `animated`, including the loading placeholder and active plate. `route-arrow` advances 4px on a 700ms ease-in-out loop only while plotting. `notice-in` settles offline and error bands over 180ms. The `prefers-reduced-motion: reduce` media query sets `animation: none` on all five classes; interactive color changes use `transition-colors` only.
 
 ## Do's and Don'ts
 
@@ -309,7 +309,7 @@ The active route sheet. Props: `idea: ProjectIdea`, `number: number`, `code: str
 - **Do** keep catalog, route, and waypoint numerals in `.tabular` display type.
 - **Do** keep the fixed Tailwind type steps and the two loaded families; summaries stay within 70ch.
 - **Do** preserve the global 2px `--route-deep` focus ring at 3px offset.
-- **Do** honor `prefers-reduced-motion: reduce` for both authored keyframes.
+- **Do** honor `prefers-reduced-motion: reduce` for all five authored keyframes.
 
 ### Don't:
 

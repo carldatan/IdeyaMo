@@ -80,9 +80,12 @@
     },
     "shadows": [],
     "motion": [
+      { "name": "route-plate-in", "value": "340ms cubic-bezier(0.16, 1, 0.3, 1) both; opacity 0→1, translateY(12px)→0, clip-path inset(0 0 18% 0)→inset(0); replays because RoutePlate is keyed by runKey", "purpose": "Settles the route plate on generation, route-index changes, and field-note loads." },
       { "name": "waypoint-in", "value": "260ms cubic-bezier(0.16, 1, 0.3, 1) both; opacity 0→1, translateY(8px)→0, scale(0.92)→1; stagger 70ms per waypoint", "purpose": "Entrance for each numbered waypoint card." },
-      { "name": "route-dash", "value": "900ms linear infinite; stroke-dashoffset: -24", "purpose": "Decorative drift on the dashed vermilion contour when ContourField is animated." },
-      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce → animation: none on .waypoint-in and .route-dash", "purpose": "Removes both authored keyframes for users who request reduced motion." }
+      { "name": "route-dash", "value": "900ms linear infinite; stroke-dashoffset: -24", "purpose": "Drift on the dashed vermilion contour while ContourField is animated, including loading and the active plate." },
+      { "name": "route-arrow", "value": "700ms ease-in-out infinite; translateX(0)→4px→0", "purpose": "Advance feedback on the Plot routes arrow while plotting." },
+      { "name": "notice-in", "value": "180ms ease-out both; opacity 0→1, translateY(-4px)→0", "purpose": "Entrance for offline and error bands." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce → animation: none on .route-plate-in, .waypoint-in, .route-dash, .route-arrow, and .notice-in", "purpose": "Removes all authored animation for users who request reduced motion." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
@@ -158,7 +161,7 @@
   ],
   "narrative": {
     "northStar": "The Field Guide Route",
-    "overview": "The built UI is a paper field guide: a three-control trailhead leads to a numbered route plate. Each generated idea is presented as a mapped route rather than a card — a catalog code and route number, a title, objectives and features as Landmarks and Route notes, a kit list, and numbered waypoints for the phased plan. The visual language is topographic: warm cream ground, pine ink text, vermilion route marks, sage contour lines, and hairline rules that read like printed map margin notes.\n\nDensity is page-like and uncoated-stock: square edges, 1px rules, uppercase condensed tab headers, and one fixed type scale. There are no shadows, gradients, rounded cards, or decorative raster imagery in the interface; depth comes from two paper tones and rule weight. Motion is limited to one authored entrance keyframe and one authored dashed-line loop, both disabled under reduced-motion preferences.\n\nThe first viewport, as authored in `app/page.tsx`, is a masthead (route glyph, title, catalog FG code), three bordered selectors with one Plot routes control, and the trailhead copy; below it sits the fixed-width route index beside the active route plate, with waypoint 01 expanded by default. This document describes that shipped markup and token source, not a visual reading of any screenshot.",
+    "overview": "The built UI is a paper field guide: a three-control trailhead leads to a numbered route plate. Each generated idea is presented as a mapped route rather than a card — a catalog code and route number, a title, objectives and features as Landmarks and Route notes, a kit list, and numbered waypoints for the phased plan. The visual language is topographic: warm cream ground, pine ink text, vermilion route marks, sage contour lines, and hairline rules that read like printed map margin notes.\n\nDensity is page-like and uncoated-stock: square edges, 1px rules, uppercase condensed tab headers, and one fixed type scale. There are no shadows, gradients, rounded cards, or decorative raster imagery in the interface; depth comes from two paper tones and rule weight. Motion is limited to one authored route-arrival sequence, a dashed-line drift while a contour is active, an arrow advance while plotting, and short notice entrances; all are disabled under reduced-motion preferences.\n\nThe first viewport, as authored in `app/page.tsx`, is a masthead (route glyph, title, catalog FG code), three bordered selectors with one Plot routes control, and the trailhead copy; below it sits the fixed-width route index beside the active route plate, with waypoint 01 expanded by default. This document describes that shipped markup and token source, not a visual reading of any screenshot.",
     "keyCharacteristics": [
       "Topo cream ground with raised-stock plates and pine ink text.",
       "Vermilion marks routes, waypoints, focus, selection, and error/offline alerts; sage contours are decorative and `aria-hidden`.",
@@ -178,7 +181,7 @@
       "Do keep catalog, route, and waypoint numerals in `.tabular` display type.",
       "Do keep the fixed Tailwind type steps and the two loaded families; summaries stay within 70ch.",
       "Do preserve the global 2px `--route-deep` focus ring at 3px offset.",
-      "Do honor `prefers-reduced-motion: reduce` for both authored keyframes."
+      "Do honor `prefers-reduced-motion: reduce` for all five authored keyframes."
     ],
     "donts": [
       "Don't introduce shadows, gradients, rounded cards, or a third font family.",

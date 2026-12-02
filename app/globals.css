@@ -93,6 +93,48 @@ textarea {
   animation: waypoint-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+@keyframes route-plate-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    clip-path: inset(0 0 18% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0);
+  }
+}
+
+.route-plate-in {
+  animation: route-plate-in 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notice-in {
+  animation: notice-in 180ms ease-out both;
+}
+
+@keyframes route-arrow {
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+.route-arrow {
+  animation: route-arrow 700ms ease-in-out infinite;
+}
+
 @keyframes route-dash {
   to {
     stroke-dashoffset: -24;
@@ -105,6 +147,9 @@ textarea {
 
 @media (prefers-reduced-motion: reduce) {
   .waypoint-in,
+  .route-plate-in,
+  .notice-in,
+  .route-arrow,
   .route-dash {
     animation: none;
   }

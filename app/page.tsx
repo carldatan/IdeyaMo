@@ -113,12 +113,12 @@ function RouteGlyph() {
   );
 }
 
-function ArrowIcon() {
+function ArrowIcon({ className = "" }: { className?: string }) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
-      className="h-4 w-4 stroke-current"
+      className={`h-4 w-4 stroke-current ${className}`}
       fill="none"
       strokeWidth="1.5"
     >
@@ -260,7 +260,7 @@ export default function Home() {
       {offline && (
         <p
           role="status"
-          className="mb-5 bg-ink px-4 py-3 text-sm font-medium text-paper"
+          className="notice-in mb-5 bg-ink px-4 py-3 text-sm font-medium text-paper"
         >
           <span className="font-display uppercase tracking-widest">
             Off trail
@@ -311,7 +311,7 @@ export default function Home() {
               className="w-full lg:w-auto"
             >
               {loading ? "Plotting…" : "Plot routes"}
-              <ArrowIcon />
+              <ArrowIcon className={loading ? "route-arrow" : undefined} />
             </Button>
           </div>
         </form>
@@ -320,15 +320,22 @@ export default function Home() {
       {error && (
         <p
           role="alert"
-          className="mt-6 bg-route-deep px-4 py-3 text-sm font-medium text-paper"
+          className="notice-in mt-6 bg-route-deep px-4 py-3 text-sm font-medium text-paper"
         >
           {error} {errorHint}
         </p>
       )}
 
       {loading && !result && (
-        <div className="mt-10 border border-dashed border-rule px-5 py-8 text-ink-soft">
-          <ContourField difficulty={difficulty} className="h-16 w-full" />
+        <div
+          role="status"
+          className="mt-10 border border-dashed border-rule px-5 py-8 text-ink-soft"
+        >
+          <ContourField
+            difficulty={difficulty}
+            animated
+            className="h-16 w-full"
+          />
           <p className="mt-3 font-display text-lg uppercase tracking-wide text-ink">
             Plotting routes…
           </p>
@@ -388,6 +395,7 @@ export default function Home() {
               </p>
             </nav>
             <RoutePlate
+              key={runKey}
               idea={current}
               number={active + 1}
               code={currentCode}

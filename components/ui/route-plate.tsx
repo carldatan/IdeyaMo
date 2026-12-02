@@ -17,7 +17,7 @@ export function RoutePlate({
   runKey: string;
 }) {
   return (
-    <article className="rule-top flex flex-col gap-8 border-rule bg-paper-raised px-5 py-6 sm:px-7">
+    <article className="route-plate-in rule-top flex flex-col gap-8 border-rule bg-paper-raised px-5 py-6 sm:px-7">
       <div className="flex flex-col gap-4">
         <div className="flex items-baseline justify-between gap-4">
           <span className="tabular font-display text-sm font-semibold uppercase tracking-widest text-route-deep">
