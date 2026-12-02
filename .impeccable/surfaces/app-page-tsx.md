@@ -12,10 +12,10 @@ Home page (`app/page.tsx`), offline fallback, and shared UI components. Mode: Op
 Students choosing a course project select field, difficulty, and preferred tech; read a generated plan; save and revisit it. Offline users read their last result.
 
 ## Proof & content
-Gemini-generated ideas: title, summary, objectives, features, tech stack, phased plan. Supabase shared history. No real user proof, testimonials, or analytics.
+Gemini-generated ideas: title, summary, objectives, features, tech stack, phased plan. Device-local browser history. No real user proof, testimonials, or analytics.
 
 ## Constraints
-Preserve features, stack (Next.js, Supabase, Gemini, Vercel), and PWA requirements. No auth. No invented claims. Keep semantics, accessibility, and responsiveness.
+Preserve features, stack (Next.js, Gemini, Vercel), and PWA requirements. No auth. No invented claims. Keep semantics, accessibility, and responsiveness.
 
 ## Direction
 The Field Guide Route: every idea is a mapped route; phases are numbered waypoints. Memorable moment: the waypoint strip snaps into place as a route is generated.

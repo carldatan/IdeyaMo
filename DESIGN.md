@@ -197,9 +197,9 @@ All shipped rasters live in `public/icons/`. Their generator, inline-SVG source,
 
 ### Known boundaries
 
-- History is one shared anonymous Supabase table: `GET /api/history` returns the newest 20 rows with no user scoping; there is no auth, billing, or collaboration.
-- The last generated result is device-local; clearing site storage removes it even though shared history remains.
-- Generation needs `GEMINI_API_KEY` and saving needs Supabase environment variables; missing config surfaces through the error banner.
+- Field notes are device-local: the newest 20 rows live in `localStorage["ideyamo:field-notes"]`; there is no auth, billing, or collaboration.
+- The last generated result and saved field notes both live in this browser; clearing site storage removes them.
+- Generation needs `GEMINI_API_KEY`; saving is local and never leaves the browser.
 - No dark theme, localization layer, or photographic imagery is present in the UI.
 
 ## Elevation & Depth
@@ -316,5 +316,5 @@ The active route sheet. Props: `idea: ProjectIdea`, `number: number`, `code: str
 - **Don't** introduce shadows, gradients, rounded cards, or a third font family.
 - **Don't** use vermilion as general decoration; reserve it for route marks, states, focus, and alerts.
 - **Don't** replace the square 1px geometry with colored panels or heavier strokes.
-- **Don't** add per-user history, auth, or account surfaces; history is shared and anonymous.
-- **Don't** claim per-user privacy for the cached result or shared field notes.
+- **Don't** add accounts, sync, or server-side history; field notes are deliberately device-local.
+- **Don't** claim cross-device persistence or sharing for cached results and field notes.

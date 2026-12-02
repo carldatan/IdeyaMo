@@ -20,14 +20,14 @@ The product turns a three-control brief into a complete, buildable project brief
 
 ## Operating Context
 
-Web and installed PWA use on a device; users may be offline and still consult their last result. Generated ideas are saved to a shared, anonymous history and revisited from the same interface.
+Web and installed PWA use on a device; users may be offline and still consult their last result. Generated ideas are saved in browser storage on that device and revisited from the same interface.
 
 ## Capabilities and Constraints
 
 - Inputs: field, difficulty level, preferred technology.
 - Outputs: 3 project ideas per request, each with title, summary, objectives, features, tech stack, and phased plan.
-- Saved history: anonymous, shared, most recent 20 entries (no per-user auth).
-- Technical: Next.js App Router for frontend and backend; Supabase for the database; Gemini API for generation; Vercel for HTTPS hosting.
+- Saved history: device-local in the browser, most recent 20 entries (no auth).
+- Technical: Next.js App Router for frontend and backend; browser `localStorage` for saved history; Gemini API for generation; Vercel for HTTPS hosting.
 - PWA requirements: installable web app manifest, service worker with cached shell and offline support, responsive on mobile and desktop.
 - No auth, billing, or multi-user collaboration is part of the product.
 
@@ -37,7 +37,7 @@ Name: IdeyaMo. No other visual or voice constraint has been made binding by the 
 
 ## Evidence on Hand
 
-Existing implementation in `app/page.tsx`, `app/api/`, `public/sw.js`, and `supabase/schema.sql`. No real user research, testimonials, analytics, or usage data exists; none may be invented.
+Existing implementation in `app/page.tsx`, `app/api/generate/`, `public/sw.js`, and `lib/types.ts`. No real user research, testimonials, analytics, or usage data exists; none may be invented.
 
 ## Product Principles
 

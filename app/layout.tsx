@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "Plot course-project routes: titles, objectives, features, tech stacks and phased plans, generated with Gemini.",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Ideyamo", statusBarStyle: "default" },
-  icons: { icon: "/icons/icon-192.png", apple: "/icons/icon-192.png" },
+  icons: { icon: "/icon.svg", apple: "/icons/icon-192.png" },
 };
 
 export const viewport: Viewport = {

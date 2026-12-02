@@ -31,6 +31,8 @@ const TECHNOLOGIES = [
 ];
 
 const LAST_RESULT_KEY = "ideyamo:last-result";
+const FIELD_NOTES_KEY = "ideyamo:field-notes";
+const MAX_FIELD_NOTES = 20;
 
 function routeCode(title: string) {
   let hash = 0;
@@ -53,6 +55,29 @@ function isGenerationResult(value: unknown): value is GenerationResult {
         Array.isArray(idea?.plan),
     )
   );
+}
+
+function isHistoryRow(value: unknown): value is HistoryRow {
+  const row = value as HistoryRow;
+  return (
+    typeof row?.id === "string" &&
+    typeof row?.created_at === "string" &&
+    typeof row?.field === "string" &&
+    typeof row?.difficulty === "string" &&
+    typeof row?.technology === "string" &&
+    isGenerationResult(row?.result)
+  );
+}
+
+function readFieldNotes(): HistoryRow[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(FIELD_NOTES_KEY) ?? "[]");
+    return Array.isArray(parsed)
+      ? parsed.filter(isHistoryRow).slice(0, MAX_FIELD_NOTES)
+      : [];
+  } catch {
+    return [];
+  }
 }
 
 function subscribeOnline(callback: () => void) {
@@ -109,7 +134,6 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [errorHint, setErrorHint] = useState("Try again shortly.");
-  const [saving, setSaving] = useState(false);
   const [result, setResult] = useState<GenerationResult | null>(null);
   const [active, setActive] = useState(0);
   const [runKey, setRunKey] = useState("initial");
@@ -134,10 +158,7 @@ export default function Home() {
       localStorage.removeItem(LAST_RESULT_KEY);
     }
 
-    fetch("/api/history")
-      .then((res) => res.json())
-      .then((data) => setHistory(data.ideas ?? []))
-      .catch(() => {});
+    setHistory(readFieldNotes());
   }, []);
 
   async function generate(event: React.FormEvent) {
@@ -177,26 +198,26 @@ export default function Home() {
     }
   }
 
-  async function saveToHistory() {
+  function saveToHistory() {
     if (!result) return;
     setSaved(false);
-    setSaving(true);
     setError(null);
-    const response = await fetch("/api/history", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ field, difficulty, technology, result }),
-    }).catch(() => null);
-    setSaving(false);
-    if (response?.ok) {
+    const row: HistoryRow = {
+      id: crypto.randomUUID(),
+      created_at: new Date().toISOString(),
+      field,
+      difficulty,
+      technology,
+      result,
+    };
+    const next = [row, ...history].slice(0, MAX_FIELD_NOTES);
+    try {
+      localStorage.setItem(FIELD_NOTES_KEY, JSON.stringify(next));
+      setHistory(next);
       setSaved(true);
-      fetch("/api/history")
-        .then((res) => res.json())
-        .then((data) => setHistory(data.ideas ?? []))
-        .catch(() => {});
-    } else {
+    } catch {
       setError("Could not save to field notes.");
-      setErrorHint("Check your connection and try again.");
+      setErrorHint("Browser storage is unavailable or full.");
     }
   }
 
@@ -328,14 +349,10 @@ export default function Home() {
             </h2>
             <Button
               onClick={saveToHistory}
-              disabled={saved || saving || offline}
+              disabled={saved || offline}
               variant="secondary"
             >
-              {saving
-                ? "Saving…"
-                : saved
-                  ? "Saved to field notes"
-                  : "Save to field notes"}
+              {saved ? "Saved to field notes" : "Save to field notes"}
             </Button>
           </div>
           <div className="grid gap-6 lg:grid-cols-[15rem_1fr]">

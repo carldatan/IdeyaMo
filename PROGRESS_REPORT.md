@@ -10,7 +10,7 @@ IdeyaMo is a Progressive Web Application (PWA) for generating AI-powered project
 - [x] **HTTPS Hosting Ready** - Configured for deployment on Vercel with automatic HTTPS. Environment variables documented for deployment.
 - [x] **LLM Integration** - Server-side integration with Google Gemini API (`gemini-3.8-flash`) via REST API with structured JSON output using response schemas.
 - [x] **Project Idea Generator** - Complete form with field, difficulty, and technology selection generating 3 distinct project ideas per request.
-- [x] **Tech Stack Compliance** - Next.js 16.4 (frontend/backend), Supabase (database), Vercel (deployment), Gemini API (LLM).
+- [x] **Tech Stack Compliance** - Next.js 16.4 (frontend/backend), browser localStorage (saved field notes), Vercel (deployment), Gemini API (LLM).
 
 ## Implementation Details
 
@@ -26,7 +26,6 @@ IdeyaMo is a Progressive Web Application (PWA) for generating AI-powered project
 | File | Status | Description |
 |------|--------|-------------|
 | `app/api/generate/route.ts` | Complete | POST endpoint that calls Gemini API server-side with structured schema, validates input, and returns 3 project ideas. |
-| `app/api/history/route.ts` | Complete | GET/POST endpoints for managing saved ideas via Supabase REST API with anonymous access. |
 
 ### PWA Assets
 | File | Status | Description |
@@ -42,7 +41,6 @@ IdeyaMo is a Progressive Web Application (PWA) for generating AI-powered project
 |------|--------|-------------|
 | `lib/types.ts` | Complete | TypeScript type definitions for project ideas and history. |
 | `scripts/generate-icons.mjs` | Complete | Icon generation script using Sharp. |
-| `supabase/schema.sql` | Complete | Database schema with `ideas` table, RLS policies for anonymous access. |
 | `.env.example` | Complete | Environment variable template. |
 | `README.md` | Complete | Setup instructions, deployment guide, and project documentation. |
 
@@ -52,7 +50,7 @@ IdeyaMo is a Progressive Web Application (PWA) for generating AI-powered project
 - **Form Controls**: Dropdowns for field (8 options), difficulty (3 levels), technology (7 options including "No preference")
 - **AI Generation**: Returns 3 ideas per request with title, summary, objectives, features, tech stack, and phased plan
 - **Results Display**: Card-based layout with expandable sections for each idea component
-- **History System**: Save generated ideas to Supabase (anonymous/shared), view last 20 saved ideas, click to reload
+- **History System**: Save generated ideas to browser localStorage, view the last 20 saved ideas, click to reload
 - **Offline Support**: Cached app shell loads offline, shows offline banner, displays last generated result from localStorage
 - **Responsive UI**: Adapts seamlessly from mobile phones to desktop displays
 
@@ -60,7 +58,7 @@ IdeyaMo is a Progressive Web Application (PWA) for generating AI-powered project
 - **Server-Side LLM Calls**: Gemini API key never exposed to client, all requests go through Next.js API routes
 - **Structured Output**: Uses Gemini's `responseSchema` for consistent JSON formatting
 - **Caching Strategy**: Service worker uses cache-first for static assets, network-first for navigations with fallback
-- **Anonymous Database Access**: Supabase RLS allows anon insert/read without authentication (shared history)
+- **Device-Local History**: Saved field notes stay in browser localStorage and never leave the device
 - **Type Safety**: Full TypeScript coverage across components and API routes
 - **Build Optimization**: Next.js 16 with Turbopack, Cache Components enabled
 
@@ -72,16 +70,15 @@ IdeyaMo is a Progressive Web Application (PWA) for generating AI-powered project
 - [x] **Responsive Design**: Layout tested across breakpoints via Tailwind classes
 
 ## Deployment Status
-- **Git Repository**: Initialized, all changes committed (`IdeyaMo: AI project idea generator PWA (Next.js + Supabase + Gemini)`)
+- **Git Repository**: Initialized, changes committed and pushed
 - **Local Build**: Ready for deployment
 - **Deployment Platform**: Configured for Vercel (automatic HTTPS)
-- **Environment Setup**: Requires user to provide Gemini API key, Supabase URL and anon key
+- **Environment Setup**: Requires only a Gemini API key
 
 ## Next Steps (For Deployment)
 1. Obtain Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
-2. Create Supabase project and run `supabase/schema.sql` in SQL editor
-3. Push to GitHub and import to Vercel, or use `vercel deploy` with environment variables
-4. Verify PWA installation and offline functionality in Chrome DevTools Lighthouse
+2. Push to GitHub and import to Vercel, or use `vercel deploy` with `GEMINI_API_KEY`
+3. Verify PWA installation and offline functionality in Chrome DevTools Lighthouse
 
 ## Metrics
 - **Files Created/Modified**: 19 files
